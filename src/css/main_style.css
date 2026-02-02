@@ -1,0 +1,516 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #004c3f;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1.5rem;
+  min-width: 50em;
+  z-index: 1000;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+/* Slightly adjust the pages in our nav bar to align in center  */
+header nav {
+  margin-left: 6.5em;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+  /* Correct our margins to ensure no heavy offset  */
+  margin: 0 1rem;
+}
+
+header a:visited {
+  color: white;
+}
+
+nav a:hover {
+  color: #a8e6cf;
+}
+
+.auth-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.auth-status button {
+  background-color: #ffffff;
+  color: #004c3f;
+  border: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.auth-status button:hover {
+  opacity: 0.9;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.page {
+  display: none;
+  padding: 6rem 1rem 3rem 1rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  background-color: #e6f3ef;
+  padding: 4rem 2rem 1.25rem 2rem;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 0;
+}
+
+.hero-logo {
+  width: 25em;
+  margin-bottom: 1rem;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+.hero button {
+  background-color: #004c3f;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  margin: 0.5rem;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.hero button:hover {
+  opacity: 0.9;
+}
+
+.featured-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+}
+
+.module-card {
+  background-color: white;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.module-card:focus {
+  outline: none;
+}
+
+.module-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Ensure we prepare to apply the same styles for images in placeholders  */
+.module-card .placeholder, .module-card .placeholder img {
+  background-color: #ccc;
+  height: 11.25em;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.sim-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.sim-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sim-card h3 {
+  margin: 0;
+}
+
+.sim-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.sim-card button {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  background-color: #004c3f;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.sim-card button:hover {
+  opacity: 0.9;
+}
+
+.sim-card-disabled {
+  opacity: 0.6;
+}
+
+.sim-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.sim-controls {
+  flex: 0 0 260px;
+  background-color: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+#vertical-sim-container .sim-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ✅ match avg-velocity controls layout to vertical */
+#avg-velocity-sim-container .sim-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-controls h3 {
+  margin-top: 0;
+}
+
+.sim-controls label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.sim-controls input[type="number"] {
+  width: 100%;
+  padding: 0.4rem;
+  margin-top: 0.25rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.sim-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.sim-controls .sim-buttons {
+  margin-bottom: 1.25rem;
+}
+
+.sim-buttons button {
+  flex: 1;
+  background-color: #004c3f;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.sim-buttons button:hover {
+  opacity: 0.9;
+}
+
+.sim-hint {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.sim-canvas-container {
+  flex: 1;
+  min-width: 320px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================
+   Readout (FIXED)
+   - Container is layout-only
+   - Children are the pill boxes
+   ========================= */
+
+.sim-readout {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sim-readout > div {
+  background-color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+footer {
+  background-color: #004c3f;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  margin-top: auto;
+  min-height: 3.5em;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.category-card {
+  padding: 0.7rem 1.4rem;
+  min-width: 220px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 76, 63, 0.25);
+  background: #ffffff;
+  color: #004c3f;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+  text-align: left;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  border-color: rgba(0, 76, 63, 0.5);
+  background-color: #e6f3ef;
+}
+
+#sim-category-view {
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.btn-secondary {
+  border-radius: 999px;
+  border: 1px solid rgba(0, 76, 63, 0.4);
+  background: transparent;
+  color: #004c3f;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 76, 63, 0.08);
+}
+
+#sim-problem-selector {
+  margin-top: 1rem;
+}
+
+#sim-problem-selector h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.problem-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.problem-card {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  color: #004c3f;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.problem-card:hover {
+  background-color: #e6f3ef;
+  border-color: rgba(0, 76, 63, 0.5);
+  transform: translateY(-1px);
+}
+
+.problem-card--active {
+  background: #004c3f;
+  border-color: #004c3f;
+  color: #ffffff;
+}
+
+.problem-card--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.problem-description {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.info-box {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: #fff8e1;
+  border: 1px solid #ffe082;
+  font-size: 0.9rem;
+  color: #6d4c00;
+}
+
+a:link {
+  color: #f4f4f4;
+}
+
+a:visited {
+  color: darkorange;
+}
+
+#vertical-sim-container .sim-controls #sim-speed-control {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: none;
+  font-size: 0.85rem;
+  color: #444;
+}
+
+#sim-speed-control .sim-speed-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+#sim-speed-control .sim-speed-select {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  background-color: #f8f8f8;
+  font-size: 0.85rem;
+  min-width: 100px;
+  cursor: pointer;
+}
+
+#sim-speed-control .sim-speed-select:focus {
+  outline: none;
+  border-color: #004c3f;
+  box-shadow: 0 0 0 2px rgba(0, 76, 63, 0.18);
+}

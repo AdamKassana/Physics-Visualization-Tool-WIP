@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrentKinetix</title>
+
+  <link rel="stylesheet" href="css/main_style.css" />
+  <!-- Incorperate our SVG as a favicon -->
+  <link rel="icon" href="./img/favicohc.svg" sizes="any" type="image/svg+xml">
+
+  <!-- Pyodide for Python-based simulations -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <!-- Create a script to view the current branch and commit of the site -->
+  <script src="js/git-info.js"></script>
+
+</head>
+
+<body>
+  <header>
+    <div class="header-left">
+      <img src="./img/high contrast.svg" width="140" alt="Trent Kinetix logo" />
+    </div>
+
+    <nav>
+      <a href="#home" data-route="home">Home</a>
+      <a href="#simulations" data-route="simulations">Simulations</a>
+      <a href="#upload" data-route="upload">Upload Module</a>
+      <a href="#my-data" data-route="my-data">My Data</a>
+      <a href="#about" data-route="about">About</a>
+    </nav>
+
+    <div class="auth-status">
+      <span id="user-info">Not signed in</span>
+      <button id="login-btn" type="button">Sign in (demo)</button>
+      <button id="logout-btn" type="button" class="hidden">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Home -->
+  <section id="page-home" class="page active">
+    <section class="hero">
+      <img src="./img/ill do it myself smh.svg" alt="Trent Kinetix Logo" width="200%" class="hero-logo" />
+      <h2>Interactive Physics Simulations</h2>
+      <p>
+        Real-time visualizations for mechanics topics used in first-year physics.
+      </p>
+      <button data-route="simulations">Explore Simulations</button>
+    </section>
+
+    <section class="featured-modules">
+      <button class="module-card" type="button" data-route="simulations" data-category-id="vertical-motion">
+        <div class="placeholder">
+          <img src="./img/categories/2.7-41.png" width="100%">
+        </div>
+        <h3>1D Vertical Motion</h3>
+        <p>Motion under constant gravity.</p>
+      </button>
+
+      <button class="module-card" type="button" data-route="simulations" data-category-id="average-velocity">
+        <div class="placeholder"></div>
+        <h3>Average Velocity</h3>
+        <p>Displacement and velocity in 1D motion.</p>
+      </button>
+
+      <button class="module-card" type="button" data-route="simulations" data-category-id="acceleration">
+        <div class="placeholder"></div>
+        <h3>Constant Acceleration</h3>
+        <p>Compare starting conditions under fixed acceleration.</p>
+      </button>
+    </section>
+  </section>
+
+  <!-- Simulations -->
+  <section id="page-simulations" class="page">
+    <h2>Simulation Library</h2>
+
+    <div id="sim-category-list" class="category-list"></div>
+
+    <div id="sim-category-view" class="hidden">
+      <button id="btn-back-to-categories" class="btn-secondary">← Back</button>
+
+      <h3 id="sim-category-title"></h3>
+      <p id="sim-category-description"></p>
+
+      <div id="sim-problem-selector">
+        <h4>Problems</h4>
+        <div id="sim-problem-list" class="problem-list"></div>
+      </div>
+
+      <div id="sim-problem-description" class="problem-description"></div>
+
+      <!-- VERTICAL ENGINE (existing) -->
+      <div id="vertical-sim-container" class="sim-layout sim-container hidden">
+        <div class="sim-controls">
+          <h3>Simulation Controls</h3>
+
+          <div id="vertical-params"></div>
+
+          <div class="sim-buttons">
+            <button id="vertical-start-btn" type="button">Start</button>
+            <button id="vertical-pause-btn" type="button">Pause</button>
+            <button id="vertical-reset-btn" type="button">Reset</button>
+          </div>
+
+          <!-- Per-engine speed control (vertical) -->
+          <div id="vertical-speed-control" class="sim-speed-control">
+            <label for="vertical-speed-select">
+              Animation speed
+              <select id="vertical-speed-select" class="sim-speed-select">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1.0" selected>1×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2.0">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="sim-canvas-container">
+          <canvas id="vertical-sim-canvas" width="700" height="400"></canvas>
+        </div>
+      </div>
+
+      <div id="vertical-readout" class="sim-readout">
+        t = 0.00 s, y = 0.00 m, v<sub>y</sub> = 0.00 m/s
+      </div>
+
+      <!-- AVG-VELOCITY ENGINE (new) -->
+      <div id="avg-velocity-sim-container" class="sim-layout sim-container hidden">
+        <div class="sim-controls">
+          <h3>Simulation Controls</h3>
+
+          <div id="avg-velocity-params"></div>
+
+          <div class="sim-buttons">
+            <button id="avg-velocity-start-btn" type="button">Start</button>
+            <button id="avg-velocity-pause-btn" type="button">Pause</button>
+            <button id="avg-velocity-reset-btn" type="button">Reset</button>
+          </div>
+
+          <!-- Per-engine speed control (avg velocity) -->
+          <div id="avg-velocity-speed-control" class="sim-speed-control">
+            <label for="avg-velocity-speed-select">
+              Animation speed
+              <select id="avg-velocity-speed-select" class="sim-speed-select">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1.0" selected>1×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2.0">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="sim-canvas-container">
+          <canvas id="avg-velocity-canvas" width="700" height="400"></canvas>
+        </div>
+      </div>
+
+      <div id="avg-velocity-readout" class="sim-readout hidden">
+        <!-- engine will populate -->
+      </div>
+
+      <!-- Coming soon (original) -->
+      <div id="coming-soon-message" class="hidden info-box">
+        This category exists, but its animation engine hasn’t been added yet.
+        Add a Python module + engine entry to enable it.
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload -->
+  <section id="page-upload" class="page">
+    <h2>Upload Module</h2>
+    <p>
+      Placeholder for instructor uploads. Final version will integrate Entra ID
+      and backend support.
+    </p>
+  </section>
+
+  <!-- My Data -->
+  <section id="page-my-data" class="page">
+    <h2>My Data</h2>
+    <p>Will eventually show saved presets, exports, and recent runs.</p>
+  </section>
+
+  <!-- About -->
+  <section id="page-about" class="page">
+    <h2>About TrentKinetix</h2>
+    <p>
+      A lightweight physics visualization tool for first-year mechanics.
+      Simulations run in the browser using a Python layer compiled to WebAssembly.
+    </p>
+    <script>
+      console.log("Branch:", GIT_BRANCH);
+      console.log("Commit:", GIT_COMMIT);
+      document.getElementById("page-about").children[0].innerHTML = 'About TrentKinetix - <em>' + GIT_BRANCH + '_' + GIT_COMMIT + ' (' + GIT_DATE + ')</em>';
+    </script>
+  </section>
+
+  <footer>
+    © 2025 TrentKinetix —
+    <a href="#Accessibility">Accessibility</a> |
+    <a href="#Contact">Contact</a> |
+    <a href="#Documentation">Documentation</a>
+  </footer>
+</body>
+
+</html>
